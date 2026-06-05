@@ -1,3 +1,8 @@
+# Parameterized version kept for reference.
+# Uncomment this block if you want to pass settings from the command line again.
+
+#seed 0-50 参数estimators 4, 8, 16, 32
+<#
 param(
     [int]$SeedStart = 0,
     [int]$SeedCount = 50,
@@ -9,6 +14,19 @@ param(
     [string]$OutputDir = "",
     [string]$UvCacheDir = "C:\Users\user\Desktop\ML_Docs\.uv-cache"
 )
+#>
+
+# Fixed settings for 2026-06-04 accelerated n_estimators optimization.
+
+$SeedStart = 3027
+$SeedCount = 1
+$NSplits = 10
+$Estimators = 1..500
+$Device = "cuda"
+$ShowProgressBar = $false
+$IncludeLog1p = $false
+$OutputDir = ""
+$UvCacheDir = "C:\Users\user\Desktop\ML_Docs\.uv-cache"
 
 $ErrorActionPreference = "Stop"
 
